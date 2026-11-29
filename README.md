@@ -65,6 +65,7 @@ Get your token at https://console.apify.com/account/integrations, paste it in, a
 ## Inputs
 
 - `company_domain` (optional): bare company domain, for example `allbirds.com`. This is the storefront that gets read, and it is the join key against every other actor in the fleet.
+- `company_domains` (optional): Optional. A list of bare company domains, one per line, for example stripe.com. Each domain becomes its own row, so a list of 500 is one run and one start charge instead of 500. Per company fields above (name, handle, ids) apply only to the single Company Domain row, never to the list.
 - `company_name` (optional but strongly recommended): what the identity gate checks a discovered record against, so supplying it is the cheapest way to reduce wrong matches.
 - `includeProductCount` (optional): when true (the default) the catalog size is estimated, from the Shopify products endpoint where the store is Shopify and from the sitemap otherwise. It costs one or two extra requests.
 - `includePaymentProviders` (optional): when true (the default) the payment provider scripts loaded on the storefront are detected. Providers that load only inside a real checkout are invisible from the homepage, which is why `checkCheckout` exists.

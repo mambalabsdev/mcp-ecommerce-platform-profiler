@@ -224,6 +224,7 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
+      company_domains: z.array(z.string()).optional().describe("Optional. A list of bare company domains, one per line, for example stripe.com. Each domain becomes its own row, so a list of 500 is one run and one start charge instead of 500. Per company fields above (name, handle, ids) apply only to the single Company Domain row, never to the list."),
       max_charge_usd: z.number().min(0).optional().describe("Optional. The run stops before its event charges pass this amount, for example 2.50. Every row already charged is kept. Leave empty for no cap beyond the maximum cost per run you set in Apify, which is also honored."),
       company_domain: z.string()
         .optional()
@@ -248,11 +249,12 @@ server.registerTool(
         .describe("When false (default) a successful lookup is cached for seven days and reused, which costs you nothing on a repeated run. Set true to force a fresh fetch."),
     },
   },
-  async ({ company_domain, company_name, includeProductCount, includePaymentProviders, checkCheckout, escalateOnBlock, skipCache, max_charge_usd }) => {
+  async ({ company_domain, company_name, includeProductCount, includePaymentProviders, checkCheckout, escalateOnBlock, skipCache, max_charge_usd, company_domains }) => {
     return runActor(
       "5G2NeYjBbQTjaTn9L",
       "Ecommerce Platform Profiler",
       compact({
+        company_domains,
         max_charge_usd,
         company_domain,
         company_name,
