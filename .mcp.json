@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-ecommerce-platform-profiler"
+        "@mambalabsdev/mcp-ecommerce-platform-profiler@1.2.2"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"

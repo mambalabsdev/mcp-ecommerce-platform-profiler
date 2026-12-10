@@ -1,0 +1,48 @@
+{
+  "name": "mamba-ecommerce-platform-profiler",
+  "displayName": "Ecommerce Platform Profiler",
+  "version": "1.2.2",
+  "description": "MCP server for the Mamba Labs Ecommerce Platform Profiler actor on Apify. Detect the ecommerce platform, payment providers and catalogue size behind a storefront.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/ecommerce-platform-profiler",
+  "repository": "https://github.com/mambalabsdev/mcp-ecommerce-platform-profiler",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ecommerce",
+    "shopify",
+    "technographics",
+    "platform-detection",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/ecommerce-platform-profiler",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-ecommerce-platform-profiler/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-ecommerce-platform-profiler": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-ecommerce-platform-profiler@1.2.2"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
