@@ -241,6 +241,9 @@ server.registerTool(
       checkCheckout: z.boolean()
         .optional()
         .describe("When true the public cart page is also read, because several payment and buy now pay later providers load there and not on the homepage. This never adds an item, never starts a checkout and never submits anything: it is a plain read of a public URL. Costs one extra request."),
+      includeCatalogSignals: z.boolean()
+        .optional()
+        .describe("When true, a Shopify store also returns price_min, price_median, price_max, newest_product_at and products_added_90d, read from its public products endpoint (first 250 products). Other platforms return these fields null. Default false. No extra charge."),
       escalateOnBlock: z.boolean()
         .optional()
         .describe("When true (default) a storefront that answers 403 or 429 is retried once from a residential exit, because a bot challenge on a first read is common and one retry clears a fair share of them. Set false to fail fast and cheap."),
@@ -249,7 +252,7 @@ server.registerTool(
         .describe("When false (default) a successful lookup is cached for seven days and reused, which costs you nothing on a repeated run. Set true to force a fresh fetch."),
     },
   },
-  async ({ company_domain, company_name, includeProductCount, includePaymentProviders, checkCheckout, escalateOnBlock, skipCache, max_charge_usd, company_domains }) => {
+  async ({ company_domain, company_name, includeProductCount, includePaymentProviders, checkCheckout, includeCatalogSignals, escalateOnBlock, skipCache, max_charge_usd, company_domains }) => {
     return runActor(
       "5G2NeYjBbQTjaTn9L",
       "Ecommerce Platform Profiler",
@@ -261,6 +264,7 @@ server.registerTool(
         includeProductCount: boolToString(includeProductCount),
         includePaymentProviders: boolToString(includePaymentProviders),
         checkCheckout: boolToString(checkCheckout),
+        includeCatalogSignals: boolToString(includeCatalogSignals),
         escalateOnBlock: boolToString(escalateOnBlock),
         skipCache: boolToString(skipCache),
       }),

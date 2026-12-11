@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "5G2NeYjBbQTjaTn9L",
-    "buildId": "mPenMM3aN5ImgBSct",
-    "buildNumber": "0.2.19",
-    "readAt": "2026-11-29T10:15:27.561Z"
+    "buildId": "pUFpuFtOVfR1V2oVe",
+    "buildNumber": "0.2.21",
+    "readAt": "2026-12-11T11:40:00.000Z"
   },
   "title": "Ecommerce Platform Profiler Input",
   "description": "Give a company domain. Returns the ecommerce platform, payment providers, whether it sells subscriptions, an estimated product count and the currencies it accepts. A storefront that hides its platform behind JavaScript reports not_extractable, never a wrong guess. Free Apify plan users get 900 results per calendar month, reset monthly. Upgrade to any paid Apify plan for unlimited use: https://apify.com/pricing?fpr=mamba",
@@ -60,6 +60,21 @@
         "false (skip payments)"
       ],
       "default": "true"
+    },
+    "includeCatalogSignals": {
+      "title": "Include catalog signals (Shopify)",
+      "type": "string",
+      "description": "When \"true\", a Shopify store also returns its price band (price_min, price_median, price_max, from each product's lowest variant price) and catalog freshness (newest_product_at, products_added_90d), read from the public products endpoint. Read from the first 250 products, so on a larger store it is a sample. Other platforms return these fields null. Default \"false\". No extra charge.",
+      "editor": "select",
+      "enum": [
+        "false",
+        "true"
+      ],
+      "enumTitles": [
+        "No",
+        "Yes"
+      ],
+      "default": "false"
     },
     "checkCheckout": {
       "title": "Read the Cart Page",
