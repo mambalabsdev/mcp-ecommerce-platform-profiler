@@ -6,6 +6,8 @@
 
 An MCP server that detects the ecommerce platform, payment providers and catalog size behind a storefront. It wraps the Mamba Labs Ecommerce Platform Profiler actor on Apify and returns a Clay-ready flat JSON row to any MCP client.
 
+![Ecommerce Platform Profiler output sample](docs/screenshots/ecommerce-platform-profiler.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
